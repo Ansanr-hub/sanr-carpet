@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "sanr-carpet",
-  "version": "0.23.0",
+  "version": "0.23.1",
   "name": "Sanr Carpet",
   "description": "Carpet 规则：精简铜傀儡分类机 AI、村民交易 AI（按区块白名单），缩小搜索范围。",
   "authors": [
