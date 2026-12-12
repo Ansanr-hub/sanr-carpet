@@ -1,0 +1,78 @@
+Compiled from "CountDownCooldownTicks.java"
+public class net.minecraft.world.entity.ai.behavior.CountDownCooldownTicks extends net.minecraft.world.entity.ai.behavior.Behavior<net.minecraft.world.entity.LivingEntity> {
+  private final net.minecraft.world.entity.ai.memory.MemoryModuleType<java.lang.Integer> cooldownTicks;
+
+  public net.minecraft.world.entity.ai.behavior.CountDownCooldownTicks(net.minecraft.world.entity.ai.memory.MemoryModuleType<java.lang.Integer>);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: getstatic     #1                  // Field net/minecraft/world/entity/ai/memory/MemoryStatus.VALUE_PRESENT:Lnet/minecraft/world/entity/ai/memory/MemoryStatus;
+         5: invokestatic  #7                  // Method com/google/common/collect/ImmutableMap.of:(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMap;
+         8: invokespecial #13                 // Method net/minecraft/world/entity/ai/behavior/Behavior."<init>":(Ljava/util/Map;)V
+        11: aload_0
+        12: aload_1
+        13: putfield      #19                 // Field cooldownTicks:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+        16: return
+
+  private java.util.Optional<java.lang.Integer> getCooldownTickMemory(net.minecraft.world.entity.LivingEntity);
+    Code:
+         0: aload_1
+         1: invokevirtual #25                 // Method net/minecraft/world/entity/LivingEntity.getBrain:()Lnet/minecraft/world/entity/ai/Brain;
+         4: aload_0
+         5: getfield      #19                 // Field cooldownTicks:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+         8: invokevirtual #31                 // Method net/minecraft/world/entity/ai/Brain.getMemory:(Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;)Ljava/util/Optional;
+        11: areturn
+
+  protected boolean timedOut(long);
+    Code:
+         0: iconst_0
+         1: ireturn
+
+  protected boolean canStillUse(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, long);
+    Code:
+         0: aload_0
+         1: aload_2
+         2: invokevirtual #37                 // Method getCooldownTickMemory:(Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/Optional;
+         5: astore        5
+         7: aload         5
+         9: invokevirtual #41                 // Method java/util/Optional.isPresent:()Z
+        12: ifeq          33
+        15: aload         5
+        17: invokevirtual #47                 // Method java/util/Optional.get:()Ljava/lang/Object;
+        20: checkcast     #51                 // class java/lang/Integer
+        23: invokevirtual #53                 // Method java/lang/Integer.intValue:()I
+        26: ifle          33
+        29: iconst_1
+        30: goto          34
+        33: iconst_0
+        34: ireturn
+
+  protected void tick(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, long);
+    Code:
+         0: aload_0
+         1: aload_2
+         2: invokevirtual #37                 // Method getCooldownTickMemory:(Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/Optional;
+         5: astore        5
+         7: aload_2
+         8: invokevirtual #25                 // Method net/minecraft/world/entity/LivingEntity.getBrain:()Lnet/minecraft/world/entity/ai/Brain;
+        11: aload_0
+        12: getfield      #19                 // Field cooldownTicks:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+        15: aload         5
+        17: invokevirtual #47                 // Method java/util/Optional.get:()Ljava/lang/Object;
+        20: checkcast     #51                 // class java/lang/Integer
+        23: invokevirtual #53                 // Method java/lang/Integer.intValue:()I
+        26: iconst_1
+        27: isub
+        28: invokestatic  #57                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        31: invokevirtual #61                 // Method net/minecraft/world/entity/ai/Brain.setMemory:(Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;Ljava/lang/Object;)V
+        34: return
+
+  protected void stop(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, long);
+    Code:
+         0: aload_2
+         1: invokevirtual #25                 // Method net/minecraft/world/entity/LivingEntity.getBrain:()Lnet/minecraft/world/entity/ai/Brain;
+         4: aload_0
+         5: getfield      #19                 // Field cooldownTicks:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+         8: invokevirtual #65                 // Method net/minecraft/world/entity/ai/Brain.eraseMemory:(Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;)V
+        11: return
+}
