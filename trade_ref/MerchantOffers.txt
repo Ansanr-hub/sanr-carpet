@@ -1,0 +1,117 @@
+Compiled from "MerchantOffers.java"
+public class net.minecraft.world.item.trading.MerchantOffers extends java.util.ArrayList<net.minecraft.world.item.trading.MerchantOffer> {
+  public static final com.mojang.serialization.Codec<net.minecraft.world.item.trading.MerchantOffers> CODEC;
+
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, net.minecraft.world.item.trading.MerchantOffers> STREAM_CODEC;
+
+  public net.minecraft.world.item.trading.MerchantOffers();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/util/ArrayList."<init>":()V
+         4: return
+
+  private net.minecraft.world.item.trading.MerchantOffers(int);
+    Code:
+         0: aload_0
+         1: iload_1
+         2: invokespecial #7                  // Method java/util/ArrayList."<init>":(I)V
+         5: return
+
+  private net.minecraft.world.item.trading.MerchantOffers(java.util.Collection<net.minecraft.world.item.trading.MerchantOffer>);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #10                 // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+         5: return
+
+  public net.minecraft.world.item.trading.MerchantOffer getRecipeFor(net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemStack, int);
+    Code:
+         0: iload_3
+         1: ifle          37
+         4: iload_3
+         5: aload_0
+         6: invokevirtual #13                 // Method size:()I
+         9: if_icmpge     37
+        12: aload_0
+        13: iload_3
+        14: invokevirtual #19                 // Method get:(I)Ljava/lang/Object;
+        17: checkcast     #23                 // class net/minecraft/world/item/trading/MerchantOffer
+        20: astore        4
+        22: aload         4
+        24: aload_1
+        25: aload_2
+        26: invokevirtual #25                 // Method net/minecraft/world/item/trading/MerchantOffer.satisfiedBy:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z
+        29: ifeq          35
+        32: aload         4
+        34: areturn
+        35: aconst_null
+        36: areturn
+        37: iconst_0
+        38: istore        4
+        40: iload         4
+        42: aload_0
+        43: invokevirtual #13                 // Method size:()I
+        46: if_icmpge     79
+        49: aload_0
+        50: iload         4
+        52: invokevirtual #19                 // Method get:(I)Ljava/lang/Object;
+        55: checkcast     #23                 // class net/minecraft/world/item/trading/MerchantOffer
+        58: astore        5
+        60: aload         5
+        62: aload_1
+        63: aload_2
+        64: invokevirtual #25                 // Method net/minecraft/world/item/trading/MerchantOffer.satisfiedBy:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z
+        67: ifeq          73
+        70: aload         5
+        72: areturn
+        73: iinc          4, 1
+        76: goto          40
+        79: aconst_null
+        80: areturn
+
+  public net.minecraft.world.item.trading.MerchantOffers copy();
+    Code:
+         0: new           #14                 // class net/minecraft/world/item/trading/MerchantOffers
+         3: dup
+         4: aload_0
+         5: invokevirtual #13                 // Method size:()I
+         8: invokespecial #29                 // Method "<init>":(I)V
+        11: astore_1
+        12: aload_0
+        13: invokevirtual #30                 // Method iterator:()Ljava/util/Iterator;
+        16: astore_2
+        17: aload_2
+        18: invokeinterface #34,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        23: ifeq          48
+        26: aload_2
+        27: invokeinterface #40,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        32: checkcast     #23                 // class net/minecraft/world/item/trading/MerchantOffer
+        35: astore_3
+        36: aload_1
+        37: aload_3
+        38: invokevirtual #44                 // Method net/minecraft/world/item/trading/MerchantOffer.copy:()Lnet/minecraft/world/item/trading/MerchantOffer;
+        41: invokevirtual #48                 // Method add:(Ljava/lang/Object;)Z
+        44: pop
+        45: goto          17
+        48: aload_1
+        49: areturn
+
+  static {};
+    Code:
+         0: getstatic     #52                 // Field net/minecraft/world/item/trading/MerchantOffer.CODEC:Lcom/mojang/serialization/Codec;
+         3: invokeinterface #56,  1           // InterfaceMethod com/mojang/serialization/Codec.listOf:()Lcom/mojang/serialization/Codec;
+         8: ldc           #62                 // String Recipes
+        10: invokestatic  #64                 // InterfaceMethod java/util/List.of:()Ljava/util/List;
+        13: invokeinterface #70,  3           // InterfaceMethod com/mojang/serialization/Codec.optionalFieldOf:(Ljava/lang/String;Ljava/lang/Object;)Lcom/mojang/serialization/MapCodec;
+        18: invokedynamic #74,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+        23: invokestatic  #78                 // InterfaceMethod java/util/function/Function.identity:()Ljava/util/function/Function;
+        26: invokevirtual #83                 // Method com/mojang/serialization/MapCodec.xmap:(Ljava/util/function/Function;Ljava/util/function/Function;)Lcom/mojang/serialization/MapCodec;
+        29: invokevirtual #89                 // Method com/mojang/serialization/MapCodec.codec:()Lcom/mojang/serialization/Codec;
+        32: putstatic     #92                 // Field CODEC:Lcom/mojang/serialization/Codec;
+        35: getstatic     #93                 // Field net/minecraft/world/item/trading/MerchantOffer.STREAM_CODEC:Lnet/minecraft/network/codec/StreamCodec;
+        38: invokedynamic #97,  0             // InvokeDynamic #1:apply:()Ljava/util/function/IntFunction;
+        43: invokestatic  #100                // InterfaceMethod net/minecraft/network/codec/ByteBufCodecs.collection:(Ljava/util/function/IntFunction;)Lnet/minecraft/network/codec/StreamCodec$CodecOperation;
+        46: invokeinterface #106,  2          // InterfaceMethod net/minecraft/network/codec/StreamCodec.apply:(Lnet/minecraft/network/codec/StreamCodec$CodecOperation;)Lnet/minecraft/network/codec/StreamCodec;
+        51: putstatic     #111                // Field STREAM_CODEC:Lnet/minecraft/network/codec/StreamCodec;
+        54: return
+}
