@@ -1,0 +1,35 @@
+Compiled from "AbstractGolem.java"
+public abstract class net.minecraft.world.entity.animal.golem.AbstractGolem extends net.minecraft.world.entity.PathfinderMob {
+  protected net.minecraft.world.entity.animal.golem.AbstractGolem(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.animal.golem.AbstractGolem>, net.minecraft.world.level.Level);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokespecial #1                  // Method net/minecraft/world/entity/PathfinderMob."<init>":(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V
+         6: return
+
+  protected net.minecraft.sounds.SoundEvent getAmbientSound();
+    Code:
+         0: aconst_null
+         1: areturn
+
+  protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource);
+    Code:
+         0: aconst_null
+         1: areturn
+
+  protected net.minecraft.sounds.SoundEvent getDeathSound();
+    Code:
+         0: aconst_null
+         1: areturn
+
+  public int getAmbientSoundInterval();
+    Code:
+         0: bipush        120
+         2: ireturn
+
+  public boolean removeWhenFarAway(double);
+    Code:
+         0: iconst_0
+         1: ireturn
+}
