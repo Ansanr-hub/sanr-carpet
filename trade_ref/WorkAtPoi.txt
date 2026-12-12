@@ -1,0 +1,174 @@
+Compiled from "WorkAtPoi.java"
+public class net.minecraft.world.entity.ai.behavior.WorkAtPoi extends net.minecraft.world.entity.ai.behavior.Behavior<net.minecraft.world.entity.npc.villager.Villager> {
+  private static final int CHECK_COOLDOWN;
+
+  private static final double DISTANCE;
+
+  private long lastCheck;
+
+  public net.minecraft.world.entity.ai.behavior.WorkAtPoi();
+    Code:
+         0: aload_0
+         1: getstatic     #3                  // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.JOB_SITE:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+         4: getstatic     #9                  // Field net/minecraft/world/entity/ai/memory/MemoryStatus.VALUE_PRESENT:Lnet/minecraft/world/entity/ai/memory/MemoryStatus;
+         7: getstatic     #15                 // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.LOOK_TARGET:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+        10: getstatic     #18                 // Field net/minecraft/world/entity/ai/memory/MemoryStatus.REGISTERED:Lnet/minecraft/world/entity/ai/memory/MemoryStatus;
+        13: invokestatic  #21                 // Method com/google/common/collect/ImmutableMap.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMap;
+        16: invokespecial #27                 // Method net/minecraft/world/entity/ai/behavior/Behavior."<init>":(Ljava/util/Map;)V
+        19: return
+
+  protected boolean checkExtraStartConditions(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.npc.villager.Villager);
+    Code:
+         0: aload_1
+         1: invokevirtual #33                 // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+         4: aload_0
+         5: getfield      #39                 // Field lastCheck:J
+         8: lsub
+         9: ldc2_w        #45                 // long 300l
+        12: lcmp
+        13: ifge          18
+        16: iconst_0
+        17: ireturn
+        18: aload_1
+        19: invokevirtual #47                 // Method net/minecraft/server/level/ServerLevel.getRandom:()Lnet/minecraft/util/RandomSource;
+        22: iconst_2
+        23: invokeinterface #51,  2           // InterfaceMethod net/minecraft/util/RandomSource.nextInt:(I)I
+        28: ifeq          33
+        31: iconst_0
+        32: ireturn
+        33: aload_0
+        34: aload_1
+        35: invokevirtual #33                 // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+        38: putfield      #39                 // Field lastCheck:J
+        41: aload_2
+        42: invokevirtual #57                 // Method net/minecraft/world/entity/npc/villager/Villager.getBrain:()Lnet/minecraft/world/entity/ai/Brain;
+        45: getstatic     #3                  // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.JOB_SITE:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+        48: invokevirtual #63                 // Method net/minecraft/world/entity/ai/Brain.getMemory:(Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;)Ljava/util/Optional;
+        51: invokevirtual #69                 // Method java/util/Optional.get:()Ljava/lang/Object;
+        54: checkcast     #75                 // class net/minecraft/core/GlobalPos
+        57: astore_3
+        58: aload_3
+        59: invokevirtual #77                 // Method net/minecraft/core/GlobalPos.dimension:()Lnet/minecraft/resources/ResourceKey;
+        62: aload_1
+        63: invokevirtual #81                 // Method net/minecraft/server/level/ServerLevel.dimension:()Lnet/minecraft/resources/ResourceKey;
+        66: if_acmpne     90
+        69: aload_3
+        70: invokevirtual #82                 // Method net/minecraft/core/GlobalPos.pos:()Lnet/minecraft/core/BlockPos;
+        73: aload_2
+        74: invokevirtual #86                 // Method net/minecraft/world/entity/npc/villager/Villager.position:()Lnet/minecraft/world/phys/Vec3;
+        77: ldc2_w        #90                 // double 1.73d
+        80: invokevirtual #92                 // Method net/minecraft/core/BlockPos.closerToCenterThan:(Lnet/minecraft/core/Position;D)Z
+        83: ifeq          90
+        86: iconst_1
+        87: goto          91
+        90: iconst_0
+        91: ireturn
+
+  protected void start(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.npc.villager.Villager, long);
+    Code:
+         0: aload_2
+         1: invokevirtual #57                 // Method net/minecraft/world/entity/npc/villager/Villager.getBrain:()Lnet/minecraft/world/entity/ai/Brain;
+         4: astore        5
+         6: aload         5
+         8: getstatic     #98                 // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.LAST_WORKED_AT_POI:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+        11: lload_3
+        12: invokestatic  #101                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+        15: invokevirtual #107                // Method net/minecraft/world/entity/ai/Brain.setMemory:(Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;Ljava/lang/Object;)V
+        18: aload         5
+        20: getstatic     #3                  // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.JOB_SITE:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+        23: invokevirtual #63                 // Method net/minecraft/world/entity/ai/Brain.getMemory:(Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;)Ljava/util/Optional;
+        26: aload         5
+        28: invokedynamic #111,  0            // InvokeDynamic #0:accept:(Lnet/minecraft/world/entity/ai/Brain;)Ljava/util/function/Consumer;
+        33: invokevirtual #115                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+        36: aload_2
+        37: invokevirtual #119                // Method net/minecraft/world/entity/npc/villager/Villager.playWorkSound:()V
+        40: aload_0
+        41: aload_1
+        42: aload_2
+        43: invokevirtual #123                // Method useWorkstation:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/npc/villager/Villager;)V
+        46: aload_2
+        47: aload_1
+        48: invokevirtual #127                // Method net/minecraft/world/entity/npc/villager/Villager.shouldRestock:(Lnet/minecraft/server/level/ServerLevel;)Z
+        51: ifeq          58
+        54: aload_2
+        55: invokevirtual #131                // Method net/minecraft/world/entity/npc/villager/Villager.restock:()V
+        58: return
+
+  protected void useWorkstation(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.npc.villager.Villager);
+    Code:
+         0: return
+
+  protected boolean canStillUse(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.npc.villager.Villager, long);
+    Code:
+         0: aload_2
+         1: invokevirtual #57                 // Method net/minecraft/world/entity/npc/villager/Villager.getBrain:()Lnet/minecraft/world/entity/ai/Brain;
+         4: getstatic     #3                  // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.JOB_SITE:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+         7: invokevirtual #63                 // Method net/minecraft/world/entity/ai/Brain.getMemory:(Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;)Ljava/util/Optional;
+        10: astore        5
+        12: aload         5
+        14: invokevirtual #134                // Method java/util/Optional.isEmpty:()Z
+        17: ifeq          22
+        20: iconst_0
+        21: ireturn
+        22: aload         5
+        24: invokevirtual #69                 // Method java/util/Optional.get:()Ljava/lang/Object;
+        27: checkcast     #75                 // class net/minecraft/core/GlobalPos
+        30: astore        6
+        32: aload         6
+        34: invokevirtual #77                 // Method net/minecraft/core/GlobalPos.dimension:()Lnet/minecraft/resources/ResourceKey;
+        37: aload_1
+        38: invokevirtual #81                 // Method net/minecraft/server/level/ServerLevel.dimension:()Lnet/minecraft/resources/ResourceKey;
+        41: if_acmpne     66
+        44: aload         6
+        46: invokevirtual #82                 // Method net/minecraft/core/GlobalPos.pos:()Lnet/minecraft/core/BlockPos;
+        49: aload_2
+        50: invokevirtual #86                 // Method net/minecraft/world/entity/npc/villager/Villager.position:()Lnet/minecraft/world/phys/Vec3;
+        53: ldc2_w        #90                 // double 1.73d
+        56: invokevirtual #92                 // Method net/minecraft/core/BlockPos.closerToCenterThan:(Lnet/minecraft/core/Position;D)Z
+        59: ifeq          66
+        62: iconst_1
+        63: goto          67
+        66: iconst_0
+        67: ireturn
+
+  protected boolean checkExtraStartConditions(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: checkcast     #58                 // class net/minecraft/world/entity/npc/villager/Villager
+         6: invokevirtual #138                // Method checkExtraStartConditions:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/npc/villager/Villager;)Z
+         9: ireturn
+
+  protected boolean canStillUse(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, long);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: checkcast     #58                 // class net/minecraft/world/entity/npc/villager/Villager
+         6: lload_3
+         7: invokevirtual #142                // Method canStillUse:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/npc/villager/Villager;J)Z
+        10: ireturn
+
+  protected void start(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, long);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: checkcast     #58                 // class net/minecraft/world/entity/npc/villager/Villager
+         6: lload_3
+         7: invokevirtual #146                // Method start:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/npc/villager/Villager;J)V
+        10: return
+
+  private static void lambda$start$0(net.minecraft.world.entity.ai.Brain, net.minecraft.core.GlobalPos);
+    Code:
+         0: aload_0
+         1: getstatic     #15                 // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.LOOK_TARGET:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+         4: new           #150                // class net/minecraft/world/entity/ai/behavior/BlockPosTracker
+         7: dup
+         8: aload_1
+         9: invokevirtual #82                 // Method net/minecraft/core/GlobalPos.pos:()Lnet/minecraft/core/BlockPos;
+        12: invokespecial #152                // Method net/minecraft/world/entity/ai/behavior/BlockPosTracker."<init>":(Lnet/minecraft/core/BlockPos;)V
+        15: invokevirtual #107                // Method net/minecraft/world/entity/ai/Brain.setMemory:(Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;Ljava/lang/Object;)V
+        18: return
+}
