@@ -1,0 +1,578 @@
+Compiled from "MerchantMenu.java"
+public class net.minecraft.world.inventory.MerchantMenu extends net.minecraft.world.inventory.AbstractContainerMenu {
+  protected static final int PAYMENT1_SLOT;
+
+  protected static final int PAYMENT2_SLOT;
+
+  protected static final int RESULT_SLOT;
+
+  private static final int INV_SLOT_START;
+
+  private static final int INV_SLOT_END;
+
+  private static final int USE_ROW_SLOT_START;
+
+  private static final int USE_ROW_SLOT_END;
+
+  private static final int SELLSLOT1_X;
+
+  private static final int SELLSLOT2_X;
+
+  private static final int BUYSLOT_X;
+
+  private static final int ROW_Y;
+
+  private final net.minecraft.world.item.trading.Merchant trader;
+
+  private final net.minecraft.world.inventory.MerchantContainer tradeContainer;
+
+  private int merchantLevel;
+
+  private boolean showProgressBar;
+
+  private boolean canRestock;
+
+  public net.minecraft.world.inventory.MerchantMenu(int, net.minecraft.world.entity.player.Inventory);
+    Code:
+         0: aload_0
+         1: iload_1
+         2: aload_2
+         3: new           #5                  // class net/minecraft/world/entity/npc/ClientSideMerchant
+         6: dup
+         7: aload_2
+         8: getfield      #7                  // Field net/minecraft/world/entity/player/Inventory.player:Lnet/minecraft/world/entity/player/Player;
+        11: invokespecial #13                 // Method net/minecraft/world/entity/npc/ClientSideMerchant."<init>":(Lnet/minecraft/world/entity/player/Player;)V
+        14: invokespecial #17                 // Method "<init>":(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/item/trading/Merchant;)V
+        17: return
+
+  public net.minecraft.world.inventory.MerchantMenu(int, net.minecraft.world.entity.player.Inventory, net.minecraft.world.item.trading.Merchant);
+    Code:
+         0: aload_0
+         1: getstatic     #20                 // Field net/minecraft/world/inventory/MenuType.MERCHANT:Lnet/minecraft/world/inventory/MenuType;
+         4: iload_1
+         5: invokespecial #26                 // Method net/minecraft/world/inventory/AbstractContainerMenu."<init>":(Lnet/minecraft/world/inventory/MenuType;I)V
+         8: aload_0
+         9: aload_3
+        10: putfield      #29                 // Field trader:Lnet/minecraft/world/item/trading/Merchant;
+        13: aload_0
+        14: new           #33                 // class net/minecraft/world/inventory/MerchantContainer
+        17: dup
+        18: aload_3
+        19: invokespecial #35                 // Method net/minecraft/world/inventory/MerchantContainer."<init>":(Lnet/minecraft/world/item/trading/Merchant;)V
+        22: putfield      #38                 // Field tradeContainer:Lnet/minecraft/world/inventory/MerchantContainer;
+        25: aload_0
+        26: new           #42                 // class net/minecraft/world/inventory/Slot
+        29: dup
+        30: aload_0
+        31: getfield      #38                 // Field tradeContainer:Lnet/minecraft/world/inventory/MerchantContainer;
+        34: iconst_0
+        35: sipush        136
+        38: bipush        37
+        40: invokespecial #44                 // Method net/minecraft/world/inventory/Slot."<init>":(Lnet/minecraft/world/Container;III)V
+        43: invokevirtual #47                 // Method addSlot:(Lnet/minecraft/world/inventory/Slot;)Lnet/minecraft/world/inventory/Slot;
+        46: pop
+        47: aload_0
+        48: new           #42                 // class net/minecraft/world/inventory/Slot
+        51: dup
+        52: aload_0
+        53: getfield      #38                 // Field tradeContainer:Lnet/minecraft/world/inventory/MerchantContainer;
+        56: iconst_1
+        57: sipush        162
+        60: bipush        37
+        62: invokespecial #44                 // Method net/minecraft/world/inventory/Slot."<init>":(Lnet/minecraft/world/Container;III)V
+        65: invokevirtual #47                 // Method addSlot:(Lnet/minecraft/world/inventory/Slot;)Lnet/minecraft/world/inventory/Slot;
+        68: pop
+        69: aload_0
+        70: new           #51                 // class net/minecraft/world/inventory/MerchantResultSlot
+        73: dup
+        74: aload_2
+        75: getfield      #7                  // Field net/minecraft/world/entity/player/Inventory.player:Lnet/minecraft/world/entity/player/Player;
+        78: aload_3
+        79: aload_0
+        80: getfield      #38                 // Field tradeContainer:Lnet/minecraft/world/inventory/MerchantContainer;
+        83: iconst_2
+        84: sipush        220
+        87: bipush        37
+        89: invokespecial #53                 // Method net/minecraft/world/inventory/MerchantResultSlot."<init>":(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/trading/Merchant;Lnet/minecraft/world/inventory/MerchantContainer;III)V
+        92: invokevirtual #47                 // Method addSlot:(Lnet/minecraft/world/inventory/Slot;)Lnet/minecraft/world/inventory/Slot;
+        95: pop
+        96: aload_0
+        97: aload_2
+        98: bipush        108
+       100: bipush        84
+       102: invokevirtual #56                 // Method addStandardInventorySlots:(Lnet/minecraft/world/Container;II)V
+       105: return
+
+  public void setShowProgressBar(boolean);
+    Code:
+         0: aload_0
+         1: iload_1
+         2: putfield      #60                 // Field showProgressBar:Z
+         5: return
+
+  public void slotsChanged(net.minecraft.world.Container);
+    Code:
+         0: aload_0
+         1: getfield      #38                 // Field tradeContainer:Lnet/minecraft/world/inventory/MerchantContainer;
+         4: invokevirtual #64                 // Method net/minecraft/world/inventory/MerchantContainer.updateSellItem:()V
+         7: aload_0
+         8: aload_1
+         9: invokespecial #68                 // Method net/minecraft/world/inventory/AbstractContainerMenu.slotsChanged:(Lnet/minecraft/world/Container;)V
+        12: return
+
+  public void setSelectionHint(int);
+    Code:
+         0: aload_0
+         1: getfield      #38                 // Field tradeContainer:Lnet/minecraft/world/inventory/MerchantContainer;
+         4: iload_1
+         5: invokevirtual #72                 // Method net/minecraft/world/inventory/MerchantContainer.setSelectionHint:(I)V
+         8: return
+
+  public boolean stillValid(net.minecraft.world.entity.player.Player);
+    Code:
+         0: aload_0
+         1: getfield      #29                 // Field trader:Lnet/minecraft/world/item/trading/Merchant;
+         4: aload_1
+         5: invokeinterface #76,  2           // InterfaceMethod net/minecraft/world/item/trading/Merchant.stillValid:(Lnet/minecraft/world/entity/player/Player;)Z
+        10: ireturn
+
+  public int getTraderXp();
+    Code:
+         0: aload_0
+         1: getfield      #29                 // Field trader:Lnet/minecraft/world/item/trading/Merchant;
+         4: invokeinterface #82,  1           // InterfaceMethod net/minecraft/world/item/trading/Merchant.getVillagerXp:()I
+         9: ireturn
+
+  public int getFutureTraderXp();
+    Code:
+         0: aload_0
+         1: getfield      #38                 // Field tradeContainer:Lnet/minecraft/world/inventory/MerchantContainer;
+         4: invokevirtual #86                 // Method net/minecraft/world/inventory/MerchantContainer.getFutureXp:()I
+         7: ireturn
+
+  public void setXp(int);
+    Code:
+         0: aload_0
+         1: getfield      #29                 // Field trader:Lnet/minecraft/world/item/trading/Merchant;
+         4: iload_1
+         5: invokeinterface #89,  2           // InterfaceMethod net/minecraft/world/item/trading/Merchant.overrideXp:(I)V
+        10: return
+
+  public int getTraderLevel();
+    Code:
+         0: aload_0
+         1: getfield      #92                 // Field merchantLevel:I
+         4: ireturn
+
+  public void setMerchantLevel(int);
+    Code:
+         0: aload_0
+         1: iload_1
+         2: putfield      #92                 // Field merchantLevel:I
+         5: return
+
+  public void setCanRestock(boolean);
+    Code:
+         0: aload_0
+         1: iload_1
+         2: putfield      #96                 // Field canRestock:Z
+         5: return
+
+  public boolean canRestock();
+    Code:
+         0: aload_0
+         1: getfield      #96                 // Field canRestock:Z
+         4: ireturn
+
+  public boolean canTakeItemForPickAll(net.minecraft.world.item.ItemStack, net.minecraft.world.inventory.Slot);
+    Code:
+         0: iconst_0
+         1: ireturn
+
+  public net.minecraft.world.item.ItemStack quickMoveStack(net.minecraft.world.entity.player.Player, int);
+    Code:
+         0: getstatic     #99                 // Field net/minecraft/world/item/ItemStack.EMPTY:Lnet/minecraft/world/item/ItemStack;
+         3: astore_3
+         4: aload_0
+         5: getfield      #105                // Field slots:Lnet/minecraft/core/NonNullList;
+         8: iload_2
+         9: invokevirtual #109                // Method net/minecraft/core/NonNullList.get:(I)Ljava/lang/Object;
+        12: checkcast     #42                 // class net/minecraft/world/inventory/Slot
+        15: astore        4
+        17: aload         4
+        19: ifnull        212
+        22: aload         4
+        24: invokevirtual #115                // Method net/minecraft/world/inventory/Slot.hasItem:()Z
+        27: ifeq          212
+        30: aload         4
+        32: invokevirtual #119                // Method net/minecraft/world/inventory/Slot.getItem:()Lnet/minecraft/world/item/ItemStack;
+        35: astore        5
+        37: aload         5
+        39: invokevirtual #123                // Method net/minecraft/world/item/ItemStack.copy:()Lnet/minecraft/world/item/ItemStack;
+        42: astore_3
+        43: iload_2
+        44: iconst_2
+        45: if_icmpne     80
+        48: aload_0
+        49: aload         5
+        51: iconst_3
+        52: bipush        39
+        54: iconst_1
+        55: invokevirtual #126                // Method moveItemStackTo:(Lnet/minecraft/world/item/ItemStack;IIZ)Z
+        58: ifne          65
+        61: getstatic     #99                 // Field net/minecraft/world/item/ItemStack.EMPTY:Lnet/minecraft/world/item/ItemStack;
+        64: areturn
+        65: aload         4
+        67: aload         5
+        69: aload_3
+        70: invokevirtual #130                // Method net/minecraft/world/inventory/Slot.onQuickCraft:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)V
+        73: aload_0
+        74: invokevirtual #134                // Method playTradeSound:()V
+        77: goto          164
+        80: iload_2
+        81: ifeq          89
+        84: iload_2
+        85: iconst_1
+        86: if_icmpne     106
+        89: aload_0
+        90: aload         5
+        92: iconst_3
+        93: bipush        39
+        95: iconst_0
+        96: invokevirtual #126                // Method moveItemStackTo:(Lnet/minecraft/world/item/ItemStack;IIZ)Z
+        99: ifne          164
+       102: getstatic     #99                 // Field net/minecraft/world/item/ItemStack.EMPTY:Lnet/minecraft/world/item/ItemStack;
+       105: areturn
+       106: iload_2
+       107: iconst_3
+       108: if_icmplt     135
+       111: iload_2
+       112: bipush        30
+       114: if_icmpge     135
+       117: aload_0
+       118: aload         5
+       120: bipush        30
+       122: bipush        39
+       124: iconst_0
+       125: invokevirtual #126                // Method moveItemStackTo:(Lnet/minecraft/world/item/ItemStack;IIZ)Z
+       128: ifne          164
+       131: getstatic     #99                 // Field net/minecraft/world/item/ItemStack.EMPTY:Lnet/minecraft/world/item/ItemStack;
+       134: areturn
+       135: iload_2
+       136: bipush        30
+       138: if_icmplt     164
+       141: iload_2
+       142: bipush        39
+       144: if_icmpge     164
+       147: aload_0
+       148: aload         5
+       150: iconst_3
+       151: bipush        30
+       153: iconst_0
+       154: invokevirtual #126                // Method moveItemStackTo:(Lnet/minecraft/world/item/ItemStack;IIZ)Z
+       157: ifne          164
+       160: getstatic     #99                 // Field net/minecraft/world/item/ItemStack.EMPTY:Lnet/minecraft/world/item/ItemStack;
+       163: areturn
+       164: aload         5
+       166: invokevirtual #137                // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+       169: ifeq          183
+       172: aload         4
+       174: getstatic     #99                 // Field net/minecraft/world/item/ItemStack.EMPTY:Lnet/minecraft/world/item/ItemStack;
+       177: invokevirtual #140                // Method net/minecraft/world/inventory/Slot.setByPlayer:(Lnet/minecraft/world/item/ItemStack;)V
+       180: goto          188
+       183: aload         4
+       185: invokevirtual #144                // Method net/minecraft/world/inventory/Slot.setChanged:()V
+       188: aload         5
+       190: invokevirtual #147                // Method net/minecraft/world/item/ItemStack.getCount:()I
+       193: aload_3
+       194: invokevirtual #147                // Method net/minecraft/world/item/ItemStack.getCount:()I
+       197: if_icmpne     204
+       200: getstatic     #99                 // Field net/minecraft/world/item/ItemStack.EMPTY:Lnet/minecraft/world/item/ItemStack;
+       203: areturn
+       204: aload         4
+       206: aload_1
+       207: aload         5
+       209: invokevirtual #150                // Method net/minecraft/world/inventory/Slot.onTake:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)V
+       212: aload_3
+       213: areturn
+
+  private void playTradeSound();
+    Code:
+         0: aload_0
+         1: getfield      #29                 // Field trader:Lnet/minecraft/world/item/trading/Merchant;
+         4: invokeinterface #154,  1          // InterfaceMethod net/minecraft/world/item/trading/Merchant.isClientSide:()Z
+         9: ifne          54
+        12: aload_0
+        13: getfield      #29                 // Field trader:Lnet/minecraft/world/item/trading/Merchant;
+        16: checkcast     #157                // class net/minecraft/world/entity/Entity
+        19: astore_1
+        20: aload_1
+        21: invokevirtual #159                // Method net/minecraft/world/entity/Entity.level:()Lnet/minecraft/world/level/Level;
+        24: aload_1
+        25: invokevirtual #163                // Method net/minecraft/world/entity/Entity.getX:()D
+        28: aload_1
+        29: invokevirtual #167                // Method net/minecraft/world/entity/Entity.getY:()D
+        32: aload_1
+        33: invokevirtual #170                // Method net/minecraft/world/entity/Entity.getZ:()D
+        36: aload_0
+        37: getfield      #29                 // Field trader:Lnet/minecraft/world/item/trading/Merchant;
+        40: invokeinterface #173,  1          // InterfaceMethod net/minecraft/world/item/trading/Merchant.getNotifyTradeSound:()Lnet/minecraft/sounds/SoundEvent;
+        45: getstatic     #177                // Field net/minecraft/sounds/SoundSource.NEUTRAL:Lnet/minecraft/sounds/SoundSource;
+        48: fconst_1
+        49: fconst_1
+        50: iconst_0
+        51: invokevirtual #183                // Method net/minecraft/world/level/Level.playLocalSound:(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V
+        54: return
+
+  public void removed(net.minecraft.world.entity.player.Player);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #189                // Method net/minecraft/world/inventory/AbstractContainerMenu.removed:(Lnet/minecraft/world/entity/player/Player;)V
+         5: aload_0
+         6: getfield      #29                 // Field trader:Lnet/minecraft/world/item/trading/Merchant;
+         9: aconst_null
+        10: invokeinterface #192,  2          // InterfaceMethod net/minecraft/world/item/trading/Merchant.setTradingPlayer:(Lnet/minecraft/world/entity/player/Player;)V
+        15: aload_0
+        16: getfield      #29                 // Field trader:Lnet/minecraft/world/item/trading/Merchant;
+        19: invokeinterface #154,  1          // InterfaceMethod net/minecraft/world/item/trading/Merchant.isClientSide:()Z
+        24: ifeq          28
+        27: return
+        28: aload_1
+        29: invokevirtual #195                // Method net/minecraft/world/entity/player/Player.isAlive:()Z
+        32: ifeq          54
+        35: aload_1
+        36: instanceof    #200                // class net/minecraft/server/level/ServerPlayer
+        39: ifeq          103
+        42: aload_1
+        43: checkcast     #200                // class net/minecraft/server/level/ServerPlayer
+        46: astore_2
+        47: aload_2
+        48: invokevirtual #202                // Method net/minecraft/server/level/ServerPlayer.hasDisconnected:()Z
+        51: ifeq          103
+        54: aload_0
+        55: getfield      #38                 // Field tradeContainer:Lnet/minecraft/world/inventory/MerchantContainer;
+        58: iconst_0
+        59: invokevirtual #205                // Method net/minecraft/world/inventory/MerchantContainer.removeItemNoUpdate:(I)Lnet/minecraft/world/item/ItemStack;
+        62: astore_3
+        63: aload_3
+        64: invokevirtual #137                // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+        67: ifne          77
+        70: aload_1
+        71: aload_3
+        72: iconst_0
+        73: invokevirtual #209                // Method net/minecraft/world/entity/player/Player.drop:(Lnet/minecraft/world/item/ItemStack;Z)Lnet/minecraft/world/entity/item/ItemEntity;
+        76: pop
+        77: aload_0
+        78: getfield      #38                 // Field tradeContainer:Lnet/minecraft/world/inventory/MerchantContainer;
+        81: iconst_1
+        82: invokevirtual #205                // Method net/minecraft/world/inventory/MerchantContainer.removeItemNoUpdate:(I)Lnet/minecraft/world/item/ItemStack;
+        85: astore_3
+        86: aload_3
+        87: invokevirtual #137                // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+        90: ifne          100
+        93: aload_1
+        94: aload_3
+        95: iconst_0
+        96: invokevirtual #209                // Method net/minecraft/world/entity/player/Player.drop:(Lnet/minecraft/world/item/ItemStack;Z)Lnet/minecraft/world/entity/item/ItemEntity;
+        99: pop
+       100: goto          140
+       103: aload_1
+       104: instanceof    #200                // class net/minecraft/server/level/ServerPlayer
+       107: ifeq          140
+       110: aload_1
+       111: invokevirtual #213                // Method net/minecraft/world/entity/player/Player.getInventory:()Lnet/minecraft/world/entity/player/Inventory;
+       114: aload_0
+       115: getfield      #38                 // Field tradeContainer:Lnet/minecraft/world/inventory/MerchantContainer;
+       118: iconst_0
+       119: invokevirtual #205                // Method net/minecraft/world/inventory/MerchantContainer.removeItemNoUpdate:(I)Lnet/minecraft/world/item/ItemStack;
+       122: invokevirtual #217                // Method net/minecraft/world/entity/player/Inventory.placeItemBackInInventory:(Lnet/minecraft/world/item/ItemStack;)V
+       125: aload_1
+       126: invokevirtual #213                // Method net/minecraft/world/entity/player/Player.getInventory:()Lnet/minecraft/world/entity/player/Inventory;
+       129: aload_0
+       130: getfield      #38                 // Field tradeContainer:Lnet/minecraft/world/inventory/MerchantContainer;
+       133: iconst_1
+       134: invokevirtual #205                // Method net/minecraft/world/inventory/MerchantContainer.removeItemNoUpdate:(I)Lnet/minecraft/world/item/ItemStack;
+       137: invokevirtual #217                // Method net/minecraft/world/entity/player/Inventory.placeItemBackInInventory:(Lnet/minecraft/world/item/ItemStack;)V
+       140: return
+
+  public void tryMoveItems(int);
+    Code:
+         0: iload_1
+         1: iflt          15
+         4: aload_0
+         5: invokevirtual #220                // Method getOffers:()Lnet/minecraft/world/item/trading/MerchantOffers;
+         8: invokevirtual #224                // Method net/minecraft/world/item/trading/MerchantOffers.size:()I
+        11: iload_1
+        12: if_icmpgt     16
+        15: return
+        16: aload_0
+        17: getfield      #38                 // Field tradeContainer:Lnet/minecraft/world/inventory/MerchantContainer;
+        20: iconst_0
+        21: invokevirtual #229                // Method net/minecraft/world/inventory/MerchantContainer.getItem:(I)Lnet/minecraft/world/item/ItemStack;
+        24: astore_2
+        25: aload_2
+        26: invokevirtual #137                // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+        29: ifne          54
+        32: aload_0
+        33: aload_2
+        34: iconst_3
+        35: bipush        39
+        37: iconst_1
+        38: invokevirtual #126                // Method moveItemStackTo:(Lnet/minecraft/world/item/ItemStack;IIZ)Z
+        41: ifne          45
+        44: return
+        45: aload_0
+        46: getfield      #38                 // Field tradeContainer:Lnet/minecraft/world/inventory/MerchantContainer;
+        49: iconst_0
+        50: aload_2
+        51: invokevirtual #231                // Method net/minecraft/world/inventory/MerchantContainer.setItem:(ILnet/minecraft/world/item/ItemStack;)V
+        54: aload_0
+        55: getfield      #38                 // Field tradeContainer:Lnet/minecraft/world/inventory/MerchantContainer;
+        58: iconst_1
+        59: invokevirtual #229                // Method net/minecraft/world/inventory/MerchantContainer.getItem:(I)Lnet/minecraft/world/item/ItemStack;
+        62: astore_3
+        63: aload_3
+        64: invokevirtual #137                // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+        67: ifne          92
+        70: aload_0
+        71: aload_3
+        72: iconst_3
+        73: bipush        39
+        75: iconst_1
+        76: invokevirtual #126                // Method moveItemStackTo:(Lnet/minecraft/world/item/ItemStack;IIZ)Z
+        79: ifne          83
+        82: return
+        83: aload_0
+        84: getfield      #38                 // Field tradeContainer:Lnet/minecraft/world/inventory/MerchantContainer;
+        87: iconst_1
+        88: aload_3
+        89: invokevirtual #231                // Method net/minecraft/world/inventory/MerchantContainer.setItem:(ILnet/minecraft/world/item/ItemStack;)V
+        92: aload_0
+        93: getfield      #38                 // Field tradeContainer:Lnet/minecraft/world/inventory/MerchantContainer;
+        96: iconst_0
+        97: invokevirtual #229                // Method net/minecraft/world/inventory/MerchantContainer.getItem:(I)Lnet/minecraft/world/item/ItemStack;
+       100: invokevirtual #137                // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+       103: ifeq          157
+       106: aload_0
+       107: getfield      #38                 // Field tradeContainer:Lnet/minecraft/world/inventory/MerchantContainer;
+       110: iconst_1
+       111: invokevirtual #229                // Method net/minecraft/world/inventory/MerchantContainer.getItem:(I)Lnet/minecraft/world/item/ItemStack;
+       114: invokevirtual #137                // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+       117: ifeq          157
+       120: aload_0
+       121: invokevirtual #220                // Method getOffers:()Lnet/minecraft/world/item/trading/MerchantOffers;
+       124: iload_1
+       125: invokevirtual #235                // Method net/minecraft/world/item/trading/MerchantOffers.get:(I)Ljava/lang/Object;
+       128: checkcast     #236                // class net/minecraft/world/item/trading/MerchantOffer
+       131: astore        4
+       133: aload_0
+       134: iconst_0
+       135: aload         4
+       137: invokevirtual #238                // Method net/minecraft/world/item/trading/MerchantOffer.getItemCostA:()Lnet/minecraft/world/item/trading/ItemCost;
+       140: invokevirtual #242                // Method moveFromInventoryToPaymentSlot:(ILnet/minecraft/world/item/trading/ItemCost;)V
+       143: aload         4
+       145: invokevirtual #246                // Method net/minecraft/world/item/trading/MerchantOffer.getItemCostB:()Ljava/util/Optional;
+       148: aload_0
+       149: invokedynamic #250,  0            // InvokeDynamic #0:accept:(Lnet/minecraft/world/inventory/MerchantMenu;)Ljava/util/function/Consumer;
+       154: invokevirtual #254                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+       157: return
+
+  private void moveFromInventoryToPaymentSlot(int, net.minecraft.world.item.trading.ItemCost);
+    Code:
+         0: iconst_3
+         1: istore_3
+         2: iload_3
+         3: bipush        39
+         5: if_icmpge     148
+         8: aload_0
+         9: getfield      #105                // Field slots:Lnet/minecraft/core/NonNullList;
+        12: iload_3
+        13: invokevirtual #109                // Method net/minecraft/core/NonNullList.get:(I)Ljava/lang/Object;
+        16: checkcast     #42                 // class net/minecraft/world/inventory/Slot
+        19: invokevirtual #119                // Method net/minecraft/world/inventory/Slot.getItem:()Lnet/minecraft/world/item/ItemStack;
+        22: astore        4
+        24: aload         4
+        26: invokevirtual #137                // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+        29: ifne          142
+        32: aload_2
+        33: aload         4
+        35: invokevirtual #260                // Method net/minecraft/world/item/trading/ItemCost.test:(Lnet/minecraft/world/item/ItemStack;)Z
+        38: ifeq          142
+        41: aload_0
+        42: getfield      #38                 // Field tradeContainer:Lnet/minecraft/world/inventory/MerchantContainer;
+        45: iload_1
+        46: invokevirtual #229                // Method net/minecraft/world/inventory/MerchantContainer.getItem:(I)Lnet/minecraft/world/item/ItemStack;
+        49: astore        5
+        51: aload         5
+        53: invokevirtual #137                // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+        56: ifne          72
+        59: aload         4
+        61: aload         5
+        63: invokestatic  #266                // Method net/minecraft/world/item/ItemStack.isSameItemSameComponents:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z
+        66: ifne          72
+        69: goto          142
+        72: aload         4
+        74: invokevirtual #270                // Method net/minecraft/world/item/ItemStack.getMaxStackSize:()I
+        77: istore        6
+        79: iload         6
+        81: aload         5
+        83: invokevirtual #147                // Method net/minecraft/world/item/ItemStack.getCount:()I
+        86: isub
+        87: aload         4
+        89: invokevirtual #147                // Method net/minecraft/world/item/ItemStack.getCount:()I
+        92: invokestatic  #273                // Method java/lang/Math.min:(II)I
+        95: istore        7
+        97: aload         4
+        99: aload         5
+       101: invokevirtual #147                // Method net/minecraft/world/item/ItemStack.getCount:()I
+       104: iload         7
+       106: iadd
+       107: invokevirtual #279                // Method net/minecraft/world/item/ItemStack.copyWithCount:(I)Lnet/minecraft/world/item/ItemStack;
+       110: astore        8
+       112: aload         4
+       114: iload         7
+       116: invokevirtual #282                // Method net/minecraft/world/item/ItemStack.shrink:(I)V
+       119: aload_0
+       120: getfield      #38                 // Field tradeContainer:Lnet/minecraft/world/inventory/MerchantContainer;
+       123: iload_1
+       124: aload         8
+       126: invokevirtual #231                // Method net/minecraft/world/inventory/MerchantContainer.setItem:(ILnet/minecraft/world/item/ItemStack;)V
+       129: aload         8
+       131: invokevirtual #147                // Method net/minecraft/world/item/ItemStack.getCount:()I
+       134: iload         6
+       136: if_icmplt     142
+       139: goto          148
+       142: iinc          3, 1
+       145: goto          2
+       148: return
+
+  public void setOffers(net.minecraft.world.item.trading.MerchantOffers);
+    Code:
+         0: aload_0
+         1: getfield      #29                 // Field trader:Lnet/minecraft/world/item/trading/Merchant;
+         4: aload_1
+         5: invokeinterface #285,  2          // InterfaceMethod net/minecraft/world/item/trading/Merchant.overrideOffers:(Lnet/minecraft/world/item/trading/MerchantOffers;)V
+        10: return
+
+  public net.minecraft.world.item.trading.MerchantOffers getOffers();
+    Code:
+         0: aload_0
+         1: getfield      #29                 // Field trader:Lnet/minecraft/world/item/trading/Merchant;
+         4: invokeinterface #289,  1          // InterfaceMethod net/minecraft/world/item/trading/Merchant.getOffers:()Lnet/minecraft/world/item/trading/MerchantOffers;
+         9: areturn
+
+  public boolean showProgressBar();
+    Code:
+         0: aload_0
+         1: getfield      #60                 // Field showProgressBar:Z
+         4: ireturn
+
+  private void lambda$tryMoveItems$0(net.minecraft.world.item.trading.ItemCost);
+    Code:
+         0: aload_0
+         1: iconst_1
+         2: aload_1
+         3: invokevirtual #242                // Method moveFromInventoryToPaymentSlot:(ILnet/minecraft/world/item/trading/ItemCost;)V
+         6: return
+}
