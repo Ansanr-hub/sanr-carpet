@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "sanr-carpet",
+  "version": "0.23.0",
+  "name": "Sanr Carpet",
+  "description": "Carpet 规则：精简铜傀儡分类机 AI、村民交易 AI（按区块白名单），缩小搜索范围。",
+  "authors": [
+    "Ansanr"
+  ],
+  "license": "LGPL-3.0-or-later",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.xiaohe66.carpet.SanrCarpetMod"
+    ]
+  },
+  "mixins": [
+    "sanr-carpet.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": ">=26.2 <=26.2",
+    "carpet": "*",
+    "fabric-api": "*"
+  }
+}
