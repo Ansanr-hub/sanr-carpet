@@ -1,0 +1,219 @@
+Compiled from "SleepInBed.java"
+public class net.minecraft.world.entity.ai.behavior.SleepInBed extends net.minecraft.world.entity.ai.behavior.Behavior<net.minecraft.world.entity.LivingEntity> {
+  public static final int COOLDOWN_AFTER_BEING_WOKEN;
+
+  private long nextOkStartTime;
+
+  public net.minecraft.world.entity.ai.behavior.SleepInBed();
+    Code:
+         0: aload_0
+         1: getstatic     #3                  // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.HOME:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+         4: getstatic     #9                  // Field net/minecraft/world/entity/ai/memory/MemoryStatus.VALUE_PRESENT:Lnet/minecraft/world/entity/ai/memory/MemoryStatus;
+         7: getstatic     #15                 // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.LAST_WOKEN:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+        10: getstatic     #18                 // Field net/minecraft/world/entity/ai/memory/MemoryStatus.REGISTERED:Lnet/minecraft/world/entity/ai/memory/MemoryStatus;
+        13: getstatic     #21                 // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.LAST_SLEPT:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+        16: getstatic     #18                 // Field net/minecraft/world/entity/ai/memory/MemoryStatus.REGISTERED:Lnet/minecraft/world/entity/ai/memory/MemoryStatus;
+        19: getstatic     #24                 // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.WALK_TARGET:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+        22: getstatic     #18                 // Field net/minecraft/world/entity/ai/memory/MemoryStatus.REGISTERED:Lnet/minecraft/world/entity/ai/memory/MemoryStatus;
+        25: getstatic     #27                 // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+        28: getstatic     #18                 // Field net/minecraft/world/entity/ai/memory/MemoryStatus.REGISTERED:Lnet/minecraft/world/entity/ai/memory/MemoryStatus;
+        31: invokestatic  #30                 // Method com/google/common/collect/ImmutableMap.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMap;
+        34: invokespecial #36                 // Method net/minecraft/world/entity/ai/behavior/Behavior."<init>":(Ljava/util/Map;)V
+        37: return
+
+  protected boolean checkExtraStartConditions(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity);
+    Code:
+         0: aload_2
+         1: invokevirtual #42                 // Method net/minecraft/world/entity/LivingEntity.isPassenger:()Z
+         4: ifeq          9
+         7: iconst_0
+         8: ireturn
+         9: aload_2
+        10: invokevirtual #48                 // Method net/minecraft/world/entity/LivingEntity.getBrain:()Lnet/minecraft/world/entity/ai/Brain;
+        13: astore_3
+        14: aload_3
+        15: getstatic     #3                  // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.HOME:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+        18: invokevirtual #52                 // Method net/minecraft/world/entity/ai/Brain.getMemory:(Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;)Ljava/util/Optional;
+        21: invokevirtual #58                 // Method java/util/Optional.get:()Ljava/lang/Object;
+        24: checkcast     #64                 // class net/minecraft/core/GlobalPos
+        27: astore        4
+        29: aload_1
+        30: invokevirtual #66                 // Method net/minecraft/server/level/ServerLevel.dimension:()Lnet/minecraft/resources/ResourceKey;
+        33: aload         4
+        35: invokevirtual #72                 // Method net/minecraft/core/GlobalPos.dimension:()Lnet/minecraft/resources/ResourceKey;
+        38: if_acmpeq     43
+        41: iconst_0
+        42: ireturn
+        43: aload_3
+        44: getstatic     #15                 // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.LAST_WOKEN:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+        47: invokevirtual #52                 // Method net/minecraft/world/entity/ai/Brain.getMemory:(Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;)Ljava/util/Optional;
+        50: astore        5
+        52: aload         5
+        54: invokevirtual #73                 // Method java/util/Optional.isPresent:()Z
+        57: ifeq          96
+        60: aload_1
+        61: invokevirtual #76                 // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+        64: aload         5
+        66: invokevirtual #58                 // Method java/util/Optional.get:()Ljava/lang/Object;
+        69: checkcast     #80                 // class java/lang/Long
+        72: invokevirtual #82                 // Method java/lang/Long.longValue:()J
+        75: lsub
+        76: lstore        6
+        78: lload         6
+        80: lconst_0
+        81: lcmp
+        82: ifle          96
+        85: lload         6
+        87: ldc2_w        #87                 // long 100l
+        90: lcmp
+        91: ifge          96
+        94: iconst_0
+        95: ireturn
+        96: aload_1
+        97: aload         4
+        99: invokevirtual #89                 // Method net/minecraft/core/GlobalPos.pos:()Lnet/minecraft/core/BlockPos;
+       102: invokevirtual #93                 // Method net/minecraft/server/level/ServerLevel.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       105: astore        6
+       107: aload         4
+       109: invokevirtual #89                 // Method net/minecraft/core/GlobalPos.pos:()Lnet/minecraft/core/BlockPos;
+       112: aload_2
+       113: invokevirtual #97                 // Method net/minecraft/world/entity/LivingEntity.position:()Lnet/minecraft/world/phys/Vec3;
+       116: ldc2_w        #101                // double 2.0d
+       119: invokevirtual #103                // Method net/minecraft/core/BlockPos.closerToCenterThan:(Lnet/minecraft/core/Position;D)Z
+       122: ifeq          157
+       125: aload         6
+       127: getstatic     #109                // Field net/minecraft/tags/BlockTags.BEDS:Lnet/minecraft/tags/TagKey;
+       130: invokevirtual #115                // Method net/minecraft/world/level/block/state/BlockState.is:(Lnet/minecraft/tags/TagKey;)Z
+       133: ifeq          157
+       136: aload         6
+       138: getstatic     #121                // Field net/minecraft/world/level/block/BedBlock.OCCUPIED:Lnet/minecraft/world/level/block/state/properties/BooleanProperty;
+       141: invokevirtual #127                // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+       144: checkcast     #131                // class java/lang/Boolean
+       147: invokevirtual #133                // Method java/lang/Boolean.booleanValue:()Z
+       150: ifne          157
+       153: iconst_1
+       154: goto          158
+       157: iconst_0
+       158: ireturn
+
+  protected boolean canStillUse(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, long);
+    Code:
+         0: aload_2
+         1: invokevirtual #48                 // Method net/minecraft/world/entity/LivingEntity.getBrain:()Lnet/minecraft/world/entity/ai/Brain;
+         4: getstatic     #3                  // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.HOME:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+         7: invokevirtual #52                 // Method net/minecraft/world/entity/ai/Brain.getMemory:(Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;)Ljava/util/Optional;
+        10: astore        5
+        12: aload         5
+        14: invokevirtual #136                // Method java/util/Optional.isEmpty:()Z
+        17: ifeq          22
+        20: iconst_0
+        21: ireturn
+        22: aload         5
+        24: invokevirtual #58                 // Method java/util/Optional.get:()Ljava/lang/Object;
+        27: checkcast     #64                 // class net/minecraft/core/GlobalPos
+        30: invokevirtual #89                 // Method net/minecraft/core/GlobalPos.pos:()Lnet/minecraft/core/BlockPos;
+        33: astore        6
+        35: aload_2
+        36: invokevirtual #48                 // Method net/minecraft/world/entity/LivingEntity.getBrain:()Lnet/minecraft/world/entity/ai/Brain;
+        39: getstatic     #139                // Field net/minecraft/world/entity/schedule/Activity.REST:Lnet/minecraft/world/entity/schedule/Activity;
+        42: invokevirtual #145                // Method net/minecraft/world/entity/ai/Brain.isActive:(Lnet/minecraft/world/entity/schedule/Activity;)Z
+        45: ifeq          85
+        48: aload_2
+        49: invokevirtual #149                // Method net/minecraft/world/entity/LivingEntity.getY:()D
+        52: aload         6
+        54: invokevirtual #153                // Method net/minecraft/core/BlockPos.getY:()I
+        57: i2d
+        58: ldc2_w        #156                // double 0.4d
+        61: dadd
+        62: dcmpl
+        63: ifle          85
+        66: aload         6
+        68: aload_2
+        69: invokevirtual #97                 // Method net/minecraft/world/entity/LivingEntity.position:()Lnet/minecraft/world/phys/Vec3;
+        72: ldc2_w        #158                // double 1.14d
+        75: invokevirtual #103                // Method net/minecraft/core/BlockPos.closerToCenterThan:(Lnet/minecraft/core/Position;D)Z
+        78: ifeq          85
+        81: iconst_1
+        82: goto          86
+        85: iconst_0
+        86: ireturn
+
+  protected void start(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, long);
+    Code:
+         0: lload_3
+         1: aload_0
+         2: getfield      #160                // Field nextOkStartTime:J
+         5: lcmp
+         6: ifle          133
+         9: aload_2
+        10: invokevirtual #48                 // Method net/minecraft/world/entity/LivingEntity.getBrain:()Lnet/minecraft/world/entity/ai/Brain;
+        13: astore        5
+        15: aload         5
+        17: getstatic     #164                // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.DOORS_TO_CLOSE:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+        20: invokevirtual #167                // Method net/minecraft/world/entity/ai/Brain.hasMemoryValue:(Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;)Z
+        23: ifeq          82
+        26: aload         5
+        28: getstatic     #164                // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.DOORS_TO_CLOSE:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+        31: invokevirtual #52                 // Method net/minecraft/world/entity/ai/Brain.getMemory:(Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;)Ljava/util/Optional;
+        34: invokevirtual #58                 // Method java/util/Optional.get:()Ljava/lang/Object;
+        37: checkcast     #171                // class java/util/Set
+        40: astore        6
+        42: aload         5
+        44: getstatic     #173                // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.NEAREST_LIVING_ENTITIES:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+        47: invokevirtual #167                // Method net/minecraft/world/entity/ai/Brain.hasMemoryValue:(Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;)Z
+        50: ifeq          66
+        53: aload         5
+        55: getstatic     #173                // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.NEAREST_LIVING_ENTITIES:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+        58: invokevirtual #52                 // Method net/minecraft/world/entity/ai/Brain.getMemory:(Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;)Ljava/util/Optional;
+        61: astore        7
+        63: goto          71
+        66: invokestatic  #176                // Method java/util/Optional.empty:()Ljava/util/Optional;
+        69: astore        7
+        71: aload_1
+        72: aload_2
+        73: aconst_null
+        74: aconst_null
+        75: aload         6
+        77: aload         7
+        79: invokestatic  #180                // Method net/minecraft/world/entity/ai/behavior/InteractWithDoor.closeDoorsThatIHaveOpenedOrPassedThrough:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/level/pathfinder/Node;Lnet/minecraft/world/level/pathfinder/Node;Ljava/util/Set;Ljava/util/Optional;)V
+        82: aload_2
+        83: aload_2
+        84: invokevirtual #48                 // Method net/minecraft/world/entity/LivingEntity.getBrain:()Lnet/minecraft/world/entity/ai/Brain;
+        87: getstatic     #3                  // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.HOME:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+        90: invokevirtual #52                 // Method net/minecraft/world/entity/ai/Brain.getMemory:(Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;)Ljava/util/Optional;
+        93: invokevirtual #58                 // Method java/util/Optional.get:()Ljava/lang/Object;
+        96: checkcast     #64                 // class net/minecraft/core/GlobalPos
+        99: invokevirtual #89                 // Method net/minecraft/core/GlobalPos.pos:()Lnet/minecraft/core/BlockPos;
+       102: invokevirtual #186                // Method net/minecraft/world/entity/LivingEntity.startSleeping:(Lnet/minecraft/core/BlockPos;)V
+       105: aload         5
+       107: getstatic     #21                 // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.LAST_SLEPT:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+       110: lload_3
+       111: invokestatic  #190                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+       114: invokevirtual #194                // Method net/minecraft/world/entity/ai/Brain.setMemory:(Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;Ljava/lang/Object;)V
+       117: aload         5
+       119: getstatic     #24                 // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.WALK_TARGET:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+       122: invokevirtual #198                // Method net/minecraft/world/entity/ai/Brain.eraseMemory:(Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;)V
+       125: aload         5
+       127: getstatic     #27                 // Field net/minecraft/world/entity/ai/memory/MemoryModuleType.CANT_REACH_WALK_TARGET_SINCE:Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;
+       130: invokevirtual #198                // Method net/minecraft/world/entity/ai/Brain.eraseMemory:(Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;)V
+       133: return
+
+  protected boolean timedOut(long);
+    Code:
+         0: iconst_0
+         1: ireturn
+
+  protected void stop(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, long);
+    Code:
+         0: aload_2
+         1: invokevirtual #202                // Method net/minecraft/world/entity/LivingEntity.isSleeping:()Z
+         4: ifeq          20
+         7: aload_2
+         8: invokevirtual #205                // Method net/minecraft/world/entity/LivingEntity.stopSleeping:()V
+        11: aload_0
+        12: lload_3
+        13: ldc2_w        #209                // long 40l
+        16: ladd
+        17: putfield      #160                // Field nextOkStartTime:J
+        20: return
+}
