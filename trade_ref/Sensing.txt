@@ -1,0 +1,84 @@
+Compiled from "Sensing.java"
+public class net.minecraft.world.entity.ai.sensing.Sensing {
+  private final net.minecraft.world.entity.Mob mob;
+
+  private final it.unimi.dsi.fastutil.ints.IntSet seen;
+
+  private final it.unimi.dsi.fastutil.ints.IntSet unseen;
+
+  public net.minecraft.world.entity.ai.sensing.Sensing(net.minecraft.world.entity.Mob);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #7                  // class it/unimi/dsi/fastutil/ints/IntOpenHashSet
+         8: dup
+         9: invokespecial #9                  // Method it/unimi/dsi/fastutil/ints/IntOpenHashSet."<init>":()V
+        12: putfield      #10                 // Field seen:Lit/unimi/dsi/fastutil/ints/IntSet;
+        15: aload_0
+        16: new           #7                  // class it/unimi/dsi/fastutil/ints/IntOpenHashSet
+        19: dup
+        20: invokespecial #9                  // Method it/unimi/dsi/fastutil/ints/IntOpenHashSet."<init>":()V
+        23: putfield      #16                 // Field unseen:Lit/unimi/dsi/fastutil/ints/IntSet;
+        26: aload_0
+        27: aload_1
+        28: putfield      #19                 // Field mob:Lnet/minecraft/world/entity/Mob;
+        31: return
+
+  public void tick();
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field seen:Lit/unimi/dsi/fastutil/ints/IntSet;
+         4: invokeinterface #23,  1           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.clear:()V
+         9: aload_0
+        10: getfield      #16                 // Field unseen:Lit/unimi/dsi/fastutil/ints/IntSet;
+        13: invokeinterface #23,  1           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.clear:()V
+        18: return
+
+  public boolean hasLineOfSight(net.minecraft.world.entity.Entity);
+    Code:
+         0: aload_1
+         1: invokevirtual #28                 // Method net/minecraft/world/entity/Entity.getId:()I
+         4: istore_2
+         5: aload_0
+         6: getfield      #10                 // Field seen:Lit/unimi/dsi/fastutil/ints/IntSet;
+         9: iload_2
+        10: invokeinterface #34,  2           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.contains:(I)Z
+        15: ifeq          20
+        18: iconst_1
+        19: ireturn
+        20: aload_0
+        21: getfield      #16                 // Field unseen:Lit/unimi/dsi/fastutil/ints/IntSet;
+        24: iload_2
+        25: invokeinterface #34,  2           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.contains:(I)Z
+        30: ifeq          35
+        33: iconst_0
+        34: ireturn
+        35: invokestatic  #38                 // Method net/minecraft/util/profiling/Profiler.get:()Lnet/minecraft/util/profiling/ProfilerFiller;
+        38: astore_3
+        39: aload_3
+        40: ldc           #44                 // String hasLineOfSight
+        42: invokeinterface #46,  2           // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.push:(Ljava/lang/String;)V
+        47: aload_0
+        48: getfield      #19                 // Field mob:Lnet/minecraft/world/entity/Mob;
+        51: aload_1
+        52: invokevirtual #52                 // Method net/minecraft/world/entity/Mob.hasLineOfSight:(Lnet/minecraft/world/entity/Entity;)Z
+        55: istore        4
+        57: aload_3
+        58: invokeinterface #57,  1           // InterfaceMethod net/minecraft/util/profiling/ProfilerFiller.pop:()V
+        63: iload         4
+        65: ifeq          82
+        68: aload_0
+        69: getfield      #10                 // Field seen:Lit/unimi/dsi/fastutil/ints/IntSet;
+        72: iload_2
+        73: invokeinterface #60,  2           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.add:(I)Z
+        78: pop
+        79: goto          93
+        82: aload_0
+        83: getfield      #16                 // Field unseen:Lit/unimi/dsi/fastutil/ints/IntSet;
+        86: iload_2
+        87: invokeinterface #60,  2           // InterfaceMethod it/unimi/dsi/fastutil/ints/IntSet.add:(I)Z
+        92: pop
+        93: iload         4
+        95: ireturn
+}
