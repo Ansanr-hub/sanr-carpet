@@ -30,7 +30,6 @@ public abstract class PiglinHealthBonusMixin {
             method = "handleAttributes(FLnet/minecraft/world/entity/EntitySpawnReason;)V",
             at = @At("HEAD"),
             argsOnly = true,
-            index = 0,
             require = 1
     )
     private float sanr$noHealthBonus(float difficulty, EntitySpawnReason reason) {
